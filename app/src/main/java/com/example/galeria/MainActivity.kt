@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.galeria.ui.theme.GaleriaTheme
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.galeria.ui.screens.GaleriaScreen
 import com.example.galeria.viewmodel.GaleriaViewModel
 
 
@@ -16,6 +17,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             GaleriaTheme {
                 val vm : GaleriaViewModel = viewModel()
+                GaleriaScreen(vm)
             }
         }
     }

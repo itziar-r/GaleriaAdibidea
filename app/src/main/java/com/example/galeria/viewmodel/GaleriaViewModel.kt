@@ -8,6 +8,7 @@ import com.example.galeria.model.IrudiMota
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import android.net.Uri
 
 class GaleriaViewModel : ViewModel() {
 
@@ -43,4 +44,34 @@ class GaleriaViewModel : ViewModel() {
     )
 
     val irudiak: StateFlow<List<GaleriakoIrudia>> = _irudiak.asStateFlow()
+
+    private val _hautatutakoMota = MutableStateFlow<IrudiMota?>(null)
+
+    val hautatutakoMota: StateFlow<IrudiMota?> = _hautatutakoMota.asStateFlow()
+
+    private var _hurrengoId = (_irudiak.value.maxOfOrNull { it.id } ?: 0) + 1
+
+    private val _saretaIkuspegia = MutableStateFlow(true)
+
+    val saretaIkuspegia: StateFlow<Boolean> = _saretaIkuspegia.asStateFlow()
+
+    fun hautaketaPrestatu ( mota: IrudiMota) {
+        _hautatutakoMota.value = mota
+    }
+
+    fun hautaketaAmaitu (uri: Uri?) {
+        val mota = _hautatutakoMota.value
+        if (uri != null && mota != null) {
+            _irudiak.value += GaleriakoIrudia (
+                _hurrengoId++,
+                if (mota == IrudiMota.ARGAZKIA) "Argazki berria" else "Marrazki berria",
+                mota,
+                IrudiJatorria.TelefonoIrudia(uri)
+            )
+        }
+    }
+
+    fun ikuspegiaAldatu() {
+        _saretaIkuspegia.value = !_saretaIkuspegia.value
+    }
 }
